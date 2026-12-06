@@ -16,7 +16,7 @@ goto :eof
     goto :eof
 
 :test
-    dotnet test --no-build -c release test\Gauge.Dotnet.UnitTests.csproj
+    dotnet test --no-build -c release test\Gauge.Dotnet.UnitTests\Gauge.Dotnet.UnitTests.csproj
     if %ERRORLEVEL% GEQ 1 exit %ERRORLEVEL%
     dotnet test --no-build -c release integration-test\Gauge.Dotnet.IntegrationTests.csproj
     if %ERRORLEVEL% GEQ 1 exit %ERRORLEVEL%
@@ -24,9 +24,9 @@ goto :eof
 
 :package
     rmdir /s /q deploy artifacts
-    dotnet publish -c release -o .\deploy\bin\net8.0 src\Gauge.Dotnet.csproj -f net8.0
-    dotnet publish -c release -o .\deploy\bin\net9.0 src\Gauge.Dotnet.csproj -f net9.0
-    dotnet publish -c release -o .\deploy\bin\net10.0 src\Gauge.Dotnet.csproj -f net10.0
+    dotnet publish -c release -o .\deploy\bin\net8.0 src\Gauge.Dotnet\Gauge.Dotnet.csproj -f net8.0
+    dotnet publish -c release -o .\deploy\bin\net9.0 src\Gauge.Dotnet\Gauge.Dotnet.csproj -f net9.0
+    dotnet publish -c release -o .\deploy\bin\net10.0 src\Gauge.Dotnet\Gauge.Dotnet.csproj -f net10.0
     copy src\launcher.sh deploy\
     copy src\launcher.cmd deploy\
     copy src\dotnet.json deploy\

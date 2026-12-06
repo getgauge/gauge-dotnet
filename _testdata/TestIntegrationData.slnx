@@ -1,0 +1,15 @@
+<Solution>
+  <Folder Name="/ReferenceDllProject/">
+    <Project Path="ReferenceDllProject/ReferenceDll.csproj" />
+  </Folder>
+  <Folder Name="/Sample/">
+    <Project Path="Sample/IntegrationTestSample.csproj" />
+  </Folder>
+  <Folder Name="/SampleDllReference/">
+    <Project Path="SampleDllReference/IntegrationTestSampleDllReference.csproj" />
+  </Folder>
+  <Folder Name="/SampleProjectReference/">
+    <Project Path="SampleProjectReference/IntegrationTestSampleProjectReference.csproj" />
+  </Folder>
+  <Project Path="ReferenceProject/ReferenceProject.csproj" />
+</Solution>

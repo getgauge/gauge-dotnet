@@ -1,0 +1,13 @@
+<Solution>
+  <Configurations>
+    <Platform Name="Any CPU" />
+    <Platform Name="x64" />
+    <Platform Name="x86" />
+  </Configurations>
+  <Folder Name="/Solution Items/">
+    <File Path=".editorconfig" />
+  </Folder>
+  <Project Path="integration-test/Gauge.Dotnet.IntegrationTests.csproj" />
+  <Project Path="src/Gauge.Dotnet/Gauge.Dotnet.csproj" />
+  <Project Path="test/Gauge.Dotnet.UnitTests/Gauge.Dotnet.UnitTests.csproj" />
+</Solution>

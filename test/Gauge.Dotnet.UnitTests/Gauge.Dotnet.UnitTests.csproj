@@ -14,7 +14,7 @@
 	</ItemGroup>
 
 	<ItemGroup>
-		<ProjectReference Include="..\src\Gauge.Dotnet.csproj" />
+		<ProjectReference Include="..\..\src\Gauge.Dotnet\Gauge.Dotnet.csproj" />
 	</ItemGroup>
 
 </Project>

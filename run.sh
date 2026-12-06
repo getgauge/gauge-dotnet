@@ -11,7 +11,7 @@ function build() {
 
 function test() {
     checkCommand "dotnet"
-    dotnet test --no-build -c Release test/Gauge.Dotnet.UnitTests.csproj
+    dotnet test --no-build -c Release test/Gauge.Dotnet.UnitTests/Gauge.Dotnet.UnitTests.csproj
     
     # Only the last command's exit code is honored unless we exit early
     testExit=$?
@@ -29,9 +29,9 @@ function package() {
     checkCommand "dotnet"
     checkCommand "zip"
     rm -rf deploy artifacts
-    dotnet publish -c release -o ./deploy/bin/net8.0 src/Gauge.Dotnet.csproj -f net8.0
-    dotnet publish -c release -o ./deploy/bin/net9.0 src/Gauge.Dotnet.csproj -f net9.0
-    dotnet publish -c release -o ./deploy/bin/net10.0 src/Gauge.Dotnet.csproj -f net10.0
+    dotnet publish -c release -o ./deploy/bin/net8.0 src/Gauge.Dotnet/Gauge.Dotnet.csproj -f net8.0
+    dotnet publish -c release -o ./deploy/bin/net9.0 src/Gauge.Dotnet/Gauge.Dotnet.csproj -f net9.0
+    dotnet publish -c release -o ./deploy/bin/net10.0 src/Gauge.Dotnet/Gauge.Dotnet.csproj -f net10.0
     cp src/launcher.sh deploy
     cp src/launcher.cmd deploy
     cp src/dotnet.json deploy

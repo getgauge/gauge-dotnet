@@ -18,11 +18,11 @@
 	</PropertyGroup>
 
 	<ItemGroup>
-		<Protobuf Include="..\gauge-proto\api.proto" Link="Protos\api.proto" />
-		<Protobuf Include="..\gauge-proto\lsp.proto" Link="Protos\lsp.proto" />
-		<Protobuf Include="..\gauge-proto\messages.proto" Link="Protos\messages.proto" />
-		<Protobuf Include="..\gauge-proto\services.proto" Link="Protos\services.proto" />
-		<Protobuf Include="..\gauge-proto\spec.proto" Link="Protos\spec.proto" />
+		<Protobuf Include="..\..\gauge-proto\api.proto" Link="Protos\api.proto" />
+		<Protobuf Include="..\..\gauge-proto\lsp.proto" Link="Protos\lsp.proto" />
+		<Protobuf Include="..\..\gauge-proto\messages.proto" Link="Protos\messages.proto" />
+		<Protobuf Include="..\..\gauge-proto\services.proto" Link="Protos\services.proto" />
+		<Protobuf Include="..\..\gauge-proto\spec.proto" Link="Protos\spec.proto" />
 	</ItemGroup>
 
 	<ItemGroup>
