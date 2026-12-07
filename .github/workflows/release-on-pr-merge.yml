@@ -8,6 +8,7 @@ jobs:
     runs-on: ubuntu-latest
     env:
       GITHUB_TOKEN: '${{ secrets.GAUGEBOT_GITHUB_TOKEN }}'
+      NUGET_API_KEY: "${{ secrets.NUGET_API_KEY }}"
       CI: true
       DOTNET_CLI_TELEMETRY_OPTOUT: 1
     steps:
@@ -29,6 +30,11 @@ jobs:
         run: |
           ./run.sh package
 
+      - name: Upload nuget package
+        run: |
+          cd artifacts
+          dotnet nuget push Gauge.CSharp.Lib*.nupkg -k $NUGET_API_KEY -s https://www.nuget.org/api/v2/package
+          
       - name: Release on github
         run: |
           if [ -z "$version" ]; then

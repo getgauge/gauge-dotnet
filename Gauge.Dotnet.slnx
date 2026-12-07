@@ -9,5 +9,7 @@
   </Folder>
   <Project Path="integration-test/Gauge.Dotnet.IntegrationTests.csproj" />
   <Project Path="src/Gauge.Dotnet/Gauge.Dotnet.csproj" />
+  <Project Path="src/Gauge.CSharp.Lib/Gauge.CSharp.Lib.csproj" />
   <Project Path="test/Gauge.Dotnet.UnitTests/Gauge.Dotnet.UnitTests.csproj" />
-</Solution>
+  <Project Path="test/Gauge.CSharp.Lib.UnitTests/Gauge.CSharp.Lib.UnitTests.csproj" />
+ </Solution>

@@ -36,6 +36,7 @@ function package() {
     cp src/launcher.cmd deploy
     cp src/dotnet.json deploy
     mkdir -p artifacts
+    dotnet pack -c release -o artifacts src/Gauge.CSharp.Lib/Gauge.CSharp.Lib.csproj
     (export version=$(version) && cd deploy && zip -r ../artifacts/gauge-dotnet-$version.zip .)
 }
 

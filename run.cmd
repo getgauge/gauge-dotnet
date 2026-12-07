@@ -12,13 +12,15 @@ echo Options: "[build | test | package | install | uninstall | forceinstall]"
 goto :eof
 
 :build
-    dotnet build -c release
+    dotnet build -c Debug
     goto :eof
 
 :test
-    dotnet test --no-build -c release test\Gauge.Dotnet.UnitTests\Gauge.Dotnet.UnitTests.csproj
+    dotnet test --no-build -c Debug test\Gauge.Dotnet.UnitTests\Gauge.Dotnet.UnitTests.csproj
     if %ERRORLEVEL% GEQ 1 exit %ERRORLEVEL%
-    dotnet test --no-build -c release integration-test\Gauge.Dotnet.IntegrationTests.csproj
+    dotnet test --no-build -c Debug test\Gauge.CSharp.Lib\UnitTests\Gauge.CSharp.Lib.UnitTests.csproj
+    if %ERRORLEVEL% GEQ 1 exit %ERRORLEVEL%
+    dotnet test --no-build -c Debug integration-test\Gauge.Dotnet.IntegrationTests.csproj
     if %ERRORLEVEL% GEQ 1 exit %ERRORLEVEL%
     goto :eof
 
@@ -31,6 +33,7 @@ goto :eof
     copy src\launcher.cmd deploy\
     copy src\dotnet.json deploy\
     mkdir artifacts
+    dotnet pack -c release -o artifacts src\Gauge.CSharp.Lib\Gauge.CSharp.Lib.csproj
     call :powershell zip
     goto :eof
 
