@@ -6,18 +6,38 @@ function checkCommand() {
 
 function build() {
     checkCommand "dotnet"
-    dotnet build -c Release
+    dotnet build -c Debug
+}
+
+function buildIntegrationTestProjects() {
+    checkCommand "dotnet"
+    rm -rf test-pack || return $?
+
+    dotnet pack -c Release -o test-pack src/Gauge.CSharp.Lib/Gauge.CSharp.Lib.csproj || return $?
+    dotnet build -c Release -o ./_testdata/SampleDllReference/libs ./_testdata/ReferenceDllProject/ReferenceDll.csproj || return $?
+    dotnet build -c Release ./_testdata/ReferenceProject/ReferenceProject.csproj || return $?
+    dotnet build -c Release -o ./_testdata/Sample/gauge_bin ./_testdata/Sample/IntegrationTestSample.csproj || return $?
+    dotnet build -c Release -o ./_testdata/SampleDllReference/gauge_bin ./_testdata/SampleDllReference/IntegrationTestSampleDllReference.csproj || return $?
+    dotnet build -c Release -o ./_testdata/SampleProjectReference/gauge_bin ./_testdata/SampleProjectReference/IntegrationTestSampleProjectReference.csproj
 }
 
 function test() {
     checkCommand "dotnet"
-    dotnet test --no-build -c Release test/Gauge.Dotnet.UnitTests/Gauge.Dotnet.UnitTests.csproj
+    buildIntegrationTestProjects || exit $?
+
+    dotnet test --no-build -c Debug test/Gauge.Dotnet.UnitTests/Gauge.Dotnet.UnitTests.csproj
+    
+    # Only the last command's exit code is honored unless we exit early
+    testExit=$?
+    if [ $testExit -gt 0 ]; then exit $testExit; fi
+
+    dotnet test --no-build -c Debug test/Gauge.CSharp.Lib.UnitTests/Gauge.CSharp.Lib.UnitTests.csproj
     
     # Only the last command's exit code is honored unless we exit early
     testExit=$?
     if [ $testExit -gt 0 ]; then exit $testExit; fi
     
-    dotnet test --no-build -c Release integration-test/Gauge.Dotnet.IntegrationTests.csproj
+    dotnet test --no-build -c Debug integration-test/Gauge.Dotnet.IntegrationTests.csproj
 }
 
 function version() {
