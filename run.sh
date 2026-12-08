@@ -16,9 +16,9 @@ function buildIntegrationTestProjects() {
     dotnet pack -c Release -o test-pack src/Gauge.CSharp.Lib/Gauge.CSharp.Lib.csproj || return $?
     dotnet build -c Release -o ./_testdata/SampleDllReference/libs ./_testdata/ReferenceDllProject/ReferenceDll.csproj || return $?
     dotnet build -c Release ./_testdata/ReferenceProject/ReferenceProject.csproj || return $?
-    dotnet build -c Release -o ./_testdata/Sample/gauge_bin ./_testdata/Sample/IntegrationTestSample.csproj || return $?
-    dotnet build -c Release -o ./_testdata/SampleDllReference/gauge_bin ./_testdata/SampleDllReference/IntegrationTestSampleDllReference.csproj || return $?
-    dotnet build -c Release -o ./_testdata/SampleProjectReference/gauge_bin ./_testdata/SampleProjectReference/IntegrationTestSampleProjectReference.csproj
+    dotnet publish -c Release -o ./_testdata/Sample/gauge_bin ./_testdata/Sample/IntegrationTestSample.csproj || return $?
+    dotnet publish -c Release -o ./_testdata/SampleDllReference/gauge_bin ./_testdata/SampleDllReference/IntegrationTestSampleDllReference.csproj || return $?
+    dotnet publish -c Release -o ./_testdata/SampleProjectReference/gauge_bin ./_testdata/SampleProjectReference/IntegrationTestSampleProjectReference.csproj
 }
 
 function test() {
