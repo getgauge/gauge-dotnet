@@ -5,6 +5,7 @@ obj
 IntegrationTestSample/logs
 deploy
 artifacts
+test-pack/
 .ionide
 .DS_Store
 .fake
@@ -16,3 +17,6 @@ artifacts
 **/*.userosscache
 **/*.sln.docstates
 TestResults/
+
+gauge_bin/
+libs/

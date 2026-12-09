@@ -1,6 +1,6 @@
 {
   "id": "dotnet",
-  "version": "0.7.7",
+  "version": "1.0.0",
   "description": "C# support for gauge + .NET",
   "run": {
     "windows": [

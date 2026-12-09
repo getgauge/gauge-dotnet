@@ -1,18 +1,18 @@
 <Project Sdk="Microsoft.NET.Sdk">
 
 	<PropertyGroup>
-		<TargetFramework>net10.0</TargetFramework>
+		<TargetFramework>net11.0</TargetFramework>
 		<ImplicitUsings>enable</ImplicitUsings>
 	</PropertyGroup>
 
 	<ItemGroup>
-		<PackageReference Include="Microsoft.NET.Test.Sdk" Version="18.12.0" />
+		<PackageReference Include="Microsoft.NET.Test.Sdk" Version="18.12.1" />
 		<PackageReference Include="NUnit" Version="5.0.0" />
-		<PackageReference Include="NUnit3TestAdapter" Version="6.3.1" />
-		<PackageReference Include="Gauge.CSharp.Lib" Version="0.12.1" />
+		<PackageReference Include="NUnit3TestAdapter" Version="6.4.0" />
 	</ItemGroup>
 
 	<ItemGroup>
-		<ProjectReference Include="..\src\Gauge.Dotnet.csproj" />
+		<ProjectReference Include="..\src\Gauge.Dotnet\Gauge.Dotnet.csproj" />
+		<ProjectReference Include="..\src\Gauge.CSharp.Lib\Gauge.CSharp.Lib.csproj" />
 	</ItemGroup>
 </Project>
