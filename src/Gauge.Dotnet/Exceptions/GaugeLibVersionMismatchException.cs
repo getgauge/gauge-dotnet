@@ -9,11 +9,10 @@ namespace Gauge.Dotnet.Exceptions;
 [Serializable]
 public class GaugeLibVersionMismatchException : Exception
 {
-    public GaugeLibVersionMismatchException(Version expectedLibVersion)
+    public GaugeLibVersionMismatchException(Version expectedLibVersion, Version actualLibVersion)
         : base($"The version of {GaugeLibAssemblyName} in the project is incompatible with the version of Gauge CSharp plugin.\n" +
-              $"Expecting minimum version: {expectedLibVersion.Major}.{expectedLibVersion.Minor}.0, " +
-              $"and less than {expectedLibVersion.Major}.{expectedLibVersion.Minor + 1}.0")
-
+              $"Expecting minimum version: {expectedLibVersion}. " +
+              $"Found version: {actualLibVersion}. Please update the {GaugeLibAssemblyName} in the project to version {expectedLibVersion} or higher.")
     {
     }
 }

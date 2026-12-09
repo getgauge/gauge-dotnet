@@ -189,13 +189,11 @@ public class AssemblyLoader : IAssemblyLoader
 
     private void VerifyTargetAssemblyVersion()
     {
-        var myLibAssemblyVersion = new Version(CSharpLibVersion);
+        var myLibAssemblyVersion = new Version(MinimumCSharpLibVersion);
         var targetAssemblyVersion = _targetLibAssembly.GetName().Version;
-        if (myLibAssemblyVersion.Major != targetAssemblyVersion.Major
-            || myLibAssemblyVersion.Minor != targetAssemblyVersion.Minor)
+        if(targetAssemblyVersion.CompareTo(myLibAssemblyVersion) < 0)
         {
-            throw new GaugeLibVersionMismatchException(myLibAssemblyVersion);
+            throw new GaugeLibVersionMismatchException(myLibAssemblyVersion, targetAssemblyVersion);
         }
-
     }
 }

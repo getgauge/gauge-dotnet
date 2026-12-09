@@ -63,7 +63,7 @@ public class AssemblyLoaderTests
         _mockAssembly.Setup(x => x.GetName()).Returns(_assemblyName);
         var libAssemblyName = new AssemblyName(GaugeLibAssemblyName)
         {
-            Version = Assembly.GetExecutingAssembly().GetReferencedAssemblies().FirstOrDefault(x => x.Name == GaugeLibAssemblyName).Version
+            Version = new Version(MinimumCSharpLibVersion)
         };
         var mockGaugeScreenshotsType = new Mock<Type>();
         mockGaugeScreenshotsType.Setup(x => x.FullName).Returns("Gauge.CSharp.Lib.GaugeScreenshots");
@@ -151,29 +151,9 @@ public class AssemblyLoaderTests
     }
 
     [Test]
-    public void ShouldThrowExceptionWhenLibAssemblyDoesNotMatchVersionTooHigh()
-    {
-        var testVersion = Assembly.GetExecutingAssembly().GetReferencedAssemblies().FirstOrDefault(x => x.Name == GaugeLibAssemblyName).Version;
-        var mockVersion = new Version(testVersion.Major, testVersion.Minor + 1, testVersion.Build);
-        var libAssemblyName = new AssemblyName(GaugeLibAssemblyName)
-        {
-            Version = mockVersion
-        };
-        _mockLibAssembly.Setup(x => x.GetName()).Returns(libAssemblyName);
-        var assemblyLocater = new Mock<IAssemblyLocater>();
-        assemblyLocater.Setup(_ => _.GetAssembliesReferencingGaugeLib()).Returns([]);
-
-        var exception = Assert.Throws<GaugeLibVersionMismatchException>(() => new AssemblyLoader(assemblyLocater.Object, _mockGaugeLoadContext.Object,
-            _mockReflectionWrapper.Object, _mockActivationWrapper.Object, new StepRegistry(), _mockLogger.Object, _mockConfig.Object));
-
-        Assert.That(exception.Message, Contains.Substring($"Expecting minimum version: {testVersion.Major}.{testVersion.Minor}.0"));
-        Assert.That(exception.Message, Contains.Substring($"and less than {testVersion.Major}.{testVersion.Minor + 1}.0"));
-    }
-
-    [Test]
     public void ShouldThrowExceptionWhenLibAssemblyDoesNotMatchVersionTooLow()
     {
-        var testVersion = Assembly.GetExecutingAssembly().GetReferencedAssemblies().FirstOrDefault(x => x.Name == GaugeLibAssemblyName).Version;
+        var testVersion = new Version(MinimumCSharpLibVersion);
         var mockVersion = new Version(testVersion.Major, testVersion.Minor - 1, testVersion.Build);
         var libAssemblyName = new AssemblyName(GaugeLibAssemblyName)
         {
@@ -186,7 +166,6 @@ public class AssemblyLoaderTests
         var exception = Assert.Throws<GaugeLibVersionMismatchException>(() => new AssemblyLoader(assemblyLocater.Object, _mockGaugeLoadContext.Object,
             _mockReflectionWrapper.Object, _mockActivationWrapper.Object, new StepRegistry(), _mockLogger.Object, _mockConfig.Object));
 
-        Assert.That(exception.Message, Contains.Substring($"Expecting minimum version: {testVersion.Major}.{testVersion.Minor}.0"));
-        Assert.That(exception.Message, Contains.Substring($"and less than {testVersion.Major}.{testVersion.Minor + 1}.0"));
+        Assert.That(exception.Message, Contains.Substring($"Expecting minimum version: {testVersion}"));
     }
 }
