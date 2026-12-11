@@ -1,0 +1,24 @@
+name: release
+
+on: [deployment]
+
+jobs:
+  release:
+    name: Deploy to nuget gallery
+    runs-on: ubuntu-latest
+    env:
+      NUGET_API_KEY: "${{ secrets.NUGET_API_KEY }}"
+    steps:
+      - uses: actions/checkout@v6
+      - name: Setup .NET Core
+        uses: actions/setup-dotnet@v5
+        with:
+          dotnet-version: 10.0.x
+
+      - name: build package
+        run: ./build.sh package
+
+      - name: Upload nuget package
+        run: |
+          cd artifacts
+          dotnet nuget push Gauge.CSharp.Lib*.nupkg -k $NUGET_API_KEY -s https://www.nuget.org/api/v2/package
