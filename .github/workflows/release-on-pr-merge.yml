@@ -2,13 +2,16 @@ name: Release on PR Merge
 
 on: deployment
 
+permissions:
+  contents: write
+  id-token: write
+
 jobs:
   deploy:
     if: github.event.deployment.environment == 'production'
     runs-on: ubuntu-latest
     env:
       GITHUB_TOKEN: '${{ secrets.GAUGEBOT_GITHUB_TOKEN }}'
-      NUGET_API_KEY: '${{ secrets.NUGET_API_KEY }}'
       CI: true
       DOTNET_CLI_TELEMETRY_OPTOUT: 1
     steps:
@@ -54,13 +57,23 @@ jobs:
             echo "changed=false" >> $GITHUB_OUTPUT
           fi
 
-      - name: Package and publish lib to NuGet
+      - name: Package lib
         if: steps.lib-changes.outputs.changed == 'true'
         run: |
           cd lib
           ./build.sh package
-          cd artifacts
-          dotnet nuget push Gauge.CSharp.Lib*.nupkg -k $NUGET_API_KEY -s https://www.nuget.org/api/v2/package
+
+      - name: NuGet login via trusted publishing
+        if: steps.lib-changes.outputs.changed == 'true'
+        uses: NuGet/login@v1
+        id: nuget-login
+        with:
+          user: '${{ secrets.NUGET_USER }}'
+
+      - name: Publish lib to NuGet
+        if: steps.lib-changes.outputs.changed == 'true'
+        run: |
+          dotnet nuget push lib/artifacts/Gauge.CSharp.Lib*.nupkg --api-key "${{ steps.nuget-login.outputs.NUGET_API_KEY }}" --source https://api.nuget.org/v3/index.json
 
       - name: 'deployment success'
         if: success()
