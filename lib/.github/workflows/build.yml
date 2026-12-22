@@ -1,0 +1,31 @@
+name: Build
+
+on: [push, pull_request]
+
+jobs:
+  build:
+    name: build on ${{ matrix.os }}
+    runs-on: ${{ matrix.os }}
+    strategy:
+      matrix:
+        os: [ubuntu-latest, windows-latest]
+      fail-fast: false
+
+    steps:
+    - uses: actions/checkout@v6
+    - name: Setup .NET Core
+      uses: actions/setup-dotnet@v5
+      with:
+        dotnet-version: 10.0.x
+
+    - name: Build with dotnet on windows
+      if: matrix.os == 'windows-latest'
+      run: |
+        ./build.cmd build
+        ./build.cmd test
+
+    - name: Build with dotnet on ubuntu
+      if: matrix.os != 'windows-latest'
+      run: |
+        ./build.sh build
+        ./build.sh test
