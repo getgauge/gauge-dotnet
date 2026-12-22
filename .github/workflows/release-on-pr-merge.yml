@@ -8,6 +8,7 @@ jobs:
     runs-on: ubuntu-latest
     env:
       GITHUB_TOKEN: '${{ secrets.GAUGEBOT_GITHUB_TOKEN }}'
+      NUGET_API_KEY: '${{ secrets.NUGET_API_KEY }}'
       CI: true
       DOTNET_CLI_TELEMETRY_OPTOUT: 1
     steps:
@@ -43,6 +44,23 @@ jobs:
           release_description=$(ruby -e "$(curl -sSfL https://github.com/getgauge/gauge/raw/master/build/create_release_text.rb)" getgauge gauge-dotnet)
           echo "$release_description" >> desc.txt
           gh release create --title "Gauge DotNet v${version}" --notes-file ./desc.txt "v${version}" artifacts/*
+
+      - name: Check for lib changes
+        id: lib-changes
+        run: |
+          if git diff HEAD~1 --name-only | grep -q '^lib/'; then
+            echo "changed=true" >> $GITHUB_OUTPUT
+          else
+            echo "changed=false" >> $GITHUB_OUTPUT
+          fi
+
+      - name: Package and publish lib to NuGet
+        if: steps.lib-changes.outputs.changed == 'true'
+        run: |
+          cd lib
+          ./build.sh package
+          cd artifacts
+          dotnet nuget push Gauge.CSharp.Lib*.nupkg -k $NUGET_API_KEY -s https://www.nuget.org/api/v2/package
 
       - name: 'deployment success'
         if: success()

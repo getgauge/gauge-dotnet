@@ -11,6 +11,38 @@ env:
   DOTNET_CLI_TELEMETRY_OPTOUT: 1
 
 jobs:
+  lib-build:
+    name: Lib build on ${{ matrix.os }}
+    runs-on: ${{ matrix.os }}
+    strategy:
+      matrix:
+        os: [ubuntu-latest, windows-latest]
+      fail-fast: false
+
+    steps:
+    - uses: actions/checkout@v7
+      with:
+        submodules: recursive
+
+    - name: Setup .NET Core
+      uses: actions/setup-dotnet@v6
+      with:
+        dotnet-version: 10.0.x
+
+    - name: Build and test lib on windows
+      if: matrix.os == 'windows-latest'
+      run: |
+        cd lib
+        ./build.cmd build
+        ./build.cmd test
+
+    - name: Build and test lib on ubuntu
+      if: matrix.os != 'windows-latest'
+      run: |
+        cd lib
+        ./build.sh build
+        ./build.sh test
+
   build:
     name: Dotnet build
     runs-on: ${{ matrix.os }}
