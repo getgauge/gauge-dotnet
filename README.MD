@@ -55,14 +55,14 @@ gauge install dotnet --file gauge-dotnet-0.5.8.zip
 * [Gauge](https://gauge.org/)
 * [JQ](https://stedolan.github.io/jq/) (for unix)
 
-Running `run.sh` or `run.cmd` should give the list of all tasks available. Below sections detail some commonly used tasks.
+Running `run.sh` or `run.ps1` should give the list of all tasks available. Below sections detail some commonly used tasks.
 
 ##### Compiling
 
 To build the project DLLs:
 
 ````
-./run.cmd|./run.sh build
+./run.ps1|./run.sh build
 ````
 
 ##### Testing
@@ -72,7 +72,7 @@ After compiling
 To run tests (unit and integration):
 
 ````
-./run.cmd|./run.sh test
+./run.ps1|./run.sh test
 ````
 
 ##### Installing
@@ -80,13 +80,13 @@ To run tests (unit and integration):
 To install the dotnet plugin use (note, this will uninstall `gauge-dotnet` before installing the compiled version):
 
 ````
-./run.cmd|./run.sh forceinstall
+./run.ps1|./run.sh forceinstall
 ````
 
 ##### Creating distributable
 
 ````
-./run.cmd|./run.sh package
+./run.ps1|./run.sh package
 ````
 
 New distribution details need to be updated in the `dotnet-install.json` file in the [gauge plugin repository](https://github.com/getgauge/gauge-repository) for a new version update.

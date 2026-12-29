@@ -9,7 +9,7 @@ and [Gauge-dotnet plugin](https://github.com/getgauge/gauge-dotnet) installed be
 
 ## Build
 
-From the root of this repository, run (`build.sh` on Unix (with `dotnet core`) `build.cmd` on Windows)
+From the root of this repository, run (`build.sh` on Unix (with `dotnet core`) `build.ps1` on Windows)
  * `./build.sh build`
  * `./build.sh test`, runs nunit tests
  * `.build.sh package`, creates the `nuget` package;
