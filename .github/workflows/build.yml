@@ -31,10 +31,11 @@ jobs:
 
     - name: Build and test lib on windows
       if: matrix.os == 'windows-latest'
+      shell: pwsh
       run: |
         cd lib
-        ./build.cmd build
-        ./build.cmd test
+        ./build.ps1 build
+        ./build.ps1 test
 
     - name: Build and test lib on ubuntu
       if: matrix.os != 'windows-latest'
@@ -63,9 +64,10 @@ jobs:
 
     - name: Dotnet unit test on windows
       if: matrix.os == 'windows-latest'
+      shell: pwsh
       run: |
-        ./run.cmd build
-        ./run.cmd test
+        ./run.ps1 build
+        ./run.ps1 test
 
     - name: Dotnet unit test on ubuntu
       if: matrix.os != 'windows-latest'
@@ -111,8 +113,9 @@ jobs:
 
       - name: Install Gauge Dotnet plugin from source on windows
         if: matrix.os == 'windows-latest'
+        shell: pwsh
         run: |
-          ./run.cmd install
+          ./run.ps1 install
 
       - name: Install Gauge Dotnet plugin from source on linux
         if: matrix.os != 'windows-latest'
@@ -173,8 +176,9 @@ jobs:
 
       - name: Install Gauge Dotnet plugin from source on windows
         if: matrix.os == 'windows-latest'
+        shell: pwsh
         run: |
-          ./run.cmd install
+          ./run.ps1 install
 
       - name: Install Gauge Dotnet plugin from source on linux
         if: matrix.os != 'windows-latest'
